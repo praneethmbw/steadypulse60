@@ -1,0 +1,30 @@
+{
+  "name": "SteadyPulse 60 — BP-Safe Adaptive Workout",
+  "short_name": "SteadyPulse 60",
+  "description": "4-day, 60-minute blood-pressure-safe adaptive workout planner with exercise randomizer, live timer, form guides, weight/rep tracking, and Google Drive sync.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1116",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
