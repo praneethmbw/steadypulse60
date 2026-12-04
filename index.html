@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SteadyPulse 60 — BP-Safe 4-Day Adaptive Workout Planner</title>
   <meta name="description" content="4-day, 60-minute blood-pressure-safe adaptive workout planner with exercise randomizer, live timer, form guides, weight/rep tracking, and Google Drive sync." />
-  <meta name="theme-color" content="#0f766e" />
+  <meta id="meta-theme-color" name="theme-color" content="#f6f8fa" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SteadyPulse 60" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -64,10 +64,28 @@
       --chart-4: #818cf8;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: var(--background);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .safe-shell {
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+    @media (min-width: 640px) {
+      .safe-shell {
+        padding-top: 24px;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+    @media (max-width: 639px) {
+      input, select, textarea { font-size: 16px !important; }
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -94,39 +112,39 @@
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
-  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 space-y-5">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div id="app" class="safe-shell max-w-5xl mx-auto space-y-3.5 sm:space-y-5">
 
     <!-- Top Header & Navigation -->
-    <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border)] pb-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm tracking-tight">SP</span>
-            <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">SteadyPulse 60</h1>
-            <span id="header-week-badge" class="text-xs font-medium px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Week 1</span>
+    <header class="flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border)] pb-3 sm:pb-4">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-xs sm:text-sm tracking-tight">SP</span>
+            <h1 class="text-base sm:text-xl font-semibold tracking-tight text-[var(--foreground)] whitespace-nowrap truncate">SteadyPulse 60</h1>
+            <span id="header-week-badge" class="shrink-0 whitespace-nowrap text-[11px] sm:text-xs font-medium px-1.5 sm:px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">Wk 1</span>
           </div>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          <p class="hidden sm:block text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
             4-Day BP-Safe Adaptive Training · Endurance, Agility &amp; Mobility · RPE ≤ 7
           </p>
         </div>
-        <div class="sm:hidden flex items-center gap-1.5 shrink-0">
-          <button onclick="cycleTheme()" id="btn-theme-mobile" title="Switch theme" class="text-xs font-medium px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Auto</button>
-          <button onclick="openDriveSection()" id="btn-drive-mobile" class="text-xs font-medium px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center gap-1"><span class="drive-dot w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>Drive</button>
-          <button id="btn-bp-rules-mobile" onclick="toggleModal('modal-bp-rules', true)" class="text-xs font-medium px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">BP</button>
+        <div class="sm:hidden flex items-center gap-1 shrink-0">
+          <button onclick="cycleTheme()" id="btn-theme-mobile" title="Switch theme" class="whitespace-nowrap text-[11px] font-medium px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">Auto</button>
+          <button onclick="openDriveSection()" id="btn-drive-mobile" class="whitespace-nowrap text-[11px] font-medium px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] inline-flex items-center gap-1"><span class="drive-dot w-1.5 h-1.5 rounded-full bg-[var(--muted-foreground)]"></span>Drive</button>
+          <button id="btn-bp-rules-mobile" onclick="toggleModal('modal-bp-rules', true)" class="whitespace-nowrap text-[11px] font-medium px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">BP</button>
         </div>
       </div>
 
       <div class="flex items-center justify-between sm:justify-end gap-2">
         <nav class="flex items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-x-auto no-scrollbar w-full sm:w-auto" aria-label="Main views">
-          <button data-nav="planner" onclick="switchView('planner')" class="nav-btn flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
+          <button data-nav="planner" onclick="switchView('planner')" class="nav-btn flex-1 sm:flex-initial whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
             Workout Plan
           </button>
-          <button data-nav="timer" onclick="switchView('timer')" class="nav-btn flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
+          <button data-nav="timer" onclick="switchView('timer')" class="nav-btn flex-1 sm:flex-initial whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
             <span>Live Timer</span>
             <span id="timer-running-dot" class="hidden w-2 h-2 rounded-full bg-[var(--success)]"></span>
           </button>
-          <button data-nav="progress" onclick="switchView('progress')" class="nav-btn flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
+          <button data-nav="progress" onclick="switchView('progress')" class="nav-btn flex-1 sm:flex-initial whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium">
             Progress &amp; BP
           </button>
         </nav>
@@ -144,76 +162,77 @@
       </div>
     </header>
 
-    <!-- Pre-Session BP Quick Status Strip (compact, non-intrusive) -->
-    <section id="bp-quick-bar" class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="bp-status-dot" class="w-2.5 h-2.5 rounded-full bg-[var(--success)] shrink-0"></span>
-        <div class="min-w-0">
+    <!-- Pre-Session BP Quick Status Strip (compact, balanced on mobile) -->
+    <section id="bp-quick-bar" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="bp-status-dot" class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>
+        <div class="min-w-0 leading-snug">
           <span id="bp-quick-text" class="text-[var(--foreground)] font-medium">Breathe continuously · RPE ≤ 7 · Smooth transitions</span>
           <span id="bp-last-reading" class="text-[var(--muted-foreground)] ml-1.5 hidden sm:inline"></span>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="toggleModal('modal-bp-log', true)" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 font-medium">
-          Log Pre-Session BP
+      <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
+        <button onclick="toggleModal('modal-bp-log', true)" class="whitespace-nowrap text-center px-2.5 py-1.5 sm:py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 font-medium">
+          <span class="sm:hidden">Log BP Reading</span><span class="hidden sm:inline">Log Pre-Session BP</span>
         </button>
-        <button onclick="toggleModal('modal-breath-reset', true)" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] font-medium">
+        <button onclick="toggleModal('modal-breath-reset', true)" class="whitespace-nowrap text-center px-2.5 py-1.5 sm:py-1 rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] font-medium">
           60s Breathing Reset
         </button>
       </div>
     </section>
 
     <!-- ===================== VIEW 1: WORKOUT PLANNER ===================== -->
-    <main id="view-planner" class="space-y-4 fade-in">
+    <main id="view-planner" class="space-y-3.5 sm:space-y-4 fade-in">
 
       <!-- 4-Day Topic Selector -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="day-tabs">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5" id="day-tabs">
         <!-- Populated by JS -->
       </div>
 
       <!-- Active Day Action Bar & Smart Randomizer Controls -->
-      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+      <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-4">
           <div class="space-y-1.5 min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span id="day-tag" class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Monday</span>
-              <span id="day-duration-pill" class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">60 min</span>
-              <span id="day-rpe-pill" class="text-xs px-2 py-0.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">RPE 6–7</span>
-              <span id="day-mode-badge" class="text-xs px-2 py-0.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">Original Plan</span>
+              <span id="day-duration-pill" class="text-[11px] sm:text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">60 min</span>
+              <span id="day-rpe-pill" class="text-[11px] sm:text-xs px-2 py-0.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] tabular-nums">RPE 6–7</span>
+              <span id="day-mode-badge" class="text-[11px] sm:text-xs px-2 py-0.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">Original Plan</span>
             </div>
-            <h2 id="day-title" class="text-lg sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Upper Body Endurance &amp; Pull</h2>
-            <p id="day-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+            <h2 id="day-title" class="text-base sm:text-xl font-semibold tracking-tight text-[var(--foreground)]">Upper Body Endurance &amp; Pull</h2>
+            <p id="day-subtitle" class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-snug"></p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="btn-randomize-day" onclick="randomizeCurrentDay()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium hover:opacity-95 shadow-sm">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Shuffle New Workout</span>
+          <div class="grid grid-cols-2 sm:flex items-center gap-2 shrink-0 w-full sm:w-auto">
+            <button id="btn-randomize-day" onclick="randomizeCurrentDay()" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium hover:opacity-95 shadow-sm whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span class="sm:hidden">Shuffle Moves</span><span class="hidden sm:inline">Shuffle New Workout</span>
             </button>
-            <button onclick="startFullWorkoutTimer()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-medium hover:opacity-90">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <span>Start Live Session</span>
+            <button onclick="startFullWorkoutTimer()" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2.5 sm:py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs sm:text-sm font-medium hover:opacity-90 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span class="sm:hidden">Start Session</span><span class="hidden sm:inline">Start Live Session</span>
             </button>
           </div>
         </div>
 
         <!-- Goal Mix Meter + Collapsible Customize Controls -->
-        <div class="pt-3 border-t border-[var(--border)] space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3 flex-wrap text-xs" id="goal-mix-legend">
+        <div class="pt-3 border-t border-[var(--border)] space-y-2.5 sm:space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs" id="goal-mix-legend">
               <!-- Filled by JS -->
             </div>
-            <div class="flex items-center gap-2">
-              <button onclick="restoreOriginalDay()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline-offset-2 hover:underline">
-                Reset to Original
-              </button>
-              <span class="text-[var(--border)]">|</span>
-              <button onclick="saveCurrentWorkoutPreset()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline-offset-2 hover:underline">
-                Save Favorite
-              </button>
-              <span class="text-[var(--border)]">|</span>
-              <button id="btn-toggle-customize" onclick="toggleCustomizePanel()" class="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] hover:opacity-80">
-                <span>Randomizer Options</span>
+            <div class="flex items-center justify-between sm:justify-end gap-2.5 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]/60">
+              <div class="flex items-center gap-2.5">
+                <button onclick="restoreOriginalDay()" class="whitespace-nowrap text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline-offset-2 hover:underline">
+                  <span class="sm:hidden">Reset</span><span class="hidden sm:inline">Reset to Original</span>
+                </button>
+                <span class="text-[var(--border)]">·</span>
+                <button onclick="saveCurrentWorkoutPreset()" class="whitespace-nowrap text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline-offset-2 hover:underline">
+                  <span class="sm:hidden">Save Mix</span><span class="hidden sm:inline">Save Favorite</span>
+                </button>
+              </div>
+              <button id="btn-toggle-customize" onclick="toggleCustomizePanel()" class="whitespace-nowrap inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] hover:opacity-80">
+                <span class="sm:hidden">Options</span><span class="hidden sm:inline">Randomizer Options</span>
                 <svg id="customize-chevron" class="w-3.5 h-3.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </button>
             </div>
@@ -271,12 +290,12 @@
       </section>
 
       <!-- Week Progression Active Callout (only shown for Weeks 3-6) -->
-      <div id="week-callout" class="hidden rounded-xl px-4 py-3 bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2">
-          <span class="font-semibold text-[var(--primary)]" id="week-callout-title"></span>
+      <div id="week-callout" class="hidden rounded-xl px-3.5 py-3 bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <div class="leading-relaxed">
+          <span class="font-semibold text-[var(--primary)] whitespace-nowrap mr-1.5" id="week-callout-title"></span>
           <span class="text-[var(--muted-foreground)]" id="week-callout-desc"></span>
         </div>
-        <button id="week-callout-btn" onclick="handleWeekCalloutAction()" class="hidden px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90"></button>
+        <button id="week-callout-btn" onclick="handleWeekCalloutAction()" class="hidden self-start sm:self-center shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90"></button>
       </div>
 
       <!-- Blocks List -->
@@ -1558,10 +1577,10 @@ function getEffectiveDayMinutes(dayId) {
    5. RENDERING — PLANNER VIEW
 ============================================================================ */
 function renderHeaderAndBpBar() {
-  document.getElementById('header-week-badge').textContent = `Week ${state.week}`;
+  document.getElementById('header-week-badge').textContent = `Wk ${state.week}`;
   document.querySelectorAll('.nav-btn').forEach(btn => {
     const active = btn.dataset.nav === state.activeView;
-    btn.className = `nav-btn flex-1 sm:flex-initial whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 ${
+    btn.className = `nav-btn flex-1 sm:flex-initial whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 ${
       active
         ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
         : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]'
@@ -1617,16 +1636,16 @@ function renderPlanner() {
     const done = weekSessions.has(dayId);
     const mins = getEffectiveDayMinutes(dayId);
     return `
-      <button onclick="selectDay('${dayId}')" class="text-left p-3 rounded-2xl border transition-all ${
+      <button onclick="selectDay('${dayId}')" class="text-left p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border transition-all ${
         isActive
           ? 'bg-[var(--card)] border-[var(--primary)] ring-1 ring-[var(--primary)] shadow-sm'
           : 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--secondary)]/60 opacity-85 hover:opacity-100'
       }">
         <div class="flex items-center justify-between gap-1">
-          <span class="text-xs font-semibold uppercase tracking-wider ${isActive ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${d.dayLabel}</span>
+          <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider ${isActive ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${d.dayLabel}</span>
           <span class="text-[11px] tabular-nums ${done ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">${done ? '✓ Done' : `${mins}m`}</span>
         </div>
-        <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)] mt-1 leading-snug line-clamp-2">${d.title}</div>
+        <div class="text-xs sm:text-sm font-semibold text-[var(--foreground)] mt-0.5 sm:mt-1 leading-snug line-clamp-2">${d.title}</div>
       </button>
     `;
   }).join('');
@@ -3667,6 +3686,8 @@ function applyTheme() {
   const mode = state.themeMode || 'auto';
   const useDark = mode === 'dark' || (mode === 'auto' && darkMq && darkMq.matches);
   document.documentElement.classList.toggle('dark', !!useDark);
+  const metaTheme = document.getElementById('meta-theme-color');
+  if (metaTheme) metaTheme.setAttribute('content', useDark ? '#0b1116' : '#f6f8fa');
   const label = mode === 'auto' ? 'Auto' : (mode === 'dark' ? 'Dark' : 'Light');
   const dBtn = document.getElementById('btn-theme-desktop');
   const mBtn = document.getElementById('btn-theme-mobile');
